@@ -1,0 +1,541 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master Access &amp; ID Control — Brahmastra</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F5B841',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'dark-primary': '#FFD99A',
+        'dark-on-primary': '#422C00',
+        'dark-primary-container': '#F5B841',
+        'dark-on-primary-container': '#422C00',
+        'dark-secondary': '#D0BCFF',
+        'dark-on-secondary': '#3C0091',
+        'dark-secondary-container': '#571BC1',
+        'dark-on-secondary-container': '#E9DDFF',
+        'dark-tertiary': '#B9E4FF',
+        'dark-on-tertiary': '#003549',
+        'dark-tertiary-container': '#004C68',
+        'dark-on-tertiary-container': '#C3E8FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1222',
+        'dark-on-background': '#E0E1F7',
+        'dark-surface': '#0F1222',
+        'dark-surface-dim': '#0A0D1C',
+        'dark-surface-bright': '#353849',
+        'dark-surface-container-lowest': '#0A0D1C',
+        'dark-surface-container-low': '#181B2A',
+        'dark-surface-container': '#1C1F2E',
+        'dark-surface-container-high': '#262939',
+        'dark-surface-container-highest': '#313445',
+        'dark-on-surface': '#E0E1F7',
+        'dark-surface-variant': '#504535',
+        'dark-on-surface-variant': '#D4C4AF',
+        'dark-outline': '#9C8F7B',
+        'dark-outline-variant': '#504535',
+        'dark-inverse-surface': '#E0E1F7',
+        'dark-inverse-on-surface': '#2D2F40',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Rozha One"', 'sans-serif'],
+        'headline': ['"Rozha One"', 'sans-serif'],
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Noto+Sans:wght@400;500;600;700&amp;family=Rozha+One&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle;
+    }
+    @keyframes twinkle { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+    @keyframes slowOrbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .star-twinkle { animation: twinkle 3.2s ease-in-out infinite; }
+    .star-twinkle-delay { animation: twinkle 4.4s ease-in-out 1.1s infinite; }
+    .astrolabe-spin { animation: slowOrbit 48s linear infinite; transform-box: fill-box; transform-origin: center; }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-dark-background flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Brahmand Cosmic Starfield Header -->
+    <header class="relative overflow-hidden bg-dark-surface-container-lowest border-b border-dark-outline-variant text-dark-on-surface px-page-margin pt-4 pb-4 flex flex-col gap-gutter-sm">
+      <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 390 128" aria-hidden="true">
+        <circle cx="48" cy="24" r="1.4" fill="#FFD99A" class="star-twinkle"></circle>
+        <circle cx="155" cy="18" r="1" fill="#D0BCFF" class="star-twinkle-delay"></circle>
+        <circle cx="245" cy="30" r="1.5" fill="#F5B841" class="star-twinkle"></circle>
+        <circle cx="348" cy="20" r="1.5" fill="#FFD99A" class="star-twinkle-delay"></circle>
+        <g class="astrolabe-spin" opacity="0.6">
+          <circle cx="332" cy="64" r="50" fill="none" stroke="#F5B841" stroke-width="1" stroke-dasharray="4 6"></circle>
+          <circle cx="332" cy="14" r="3.8" fill="#F5B841"></circle>
+        </g>
+      </svg>
+
+      <div class="relative z-10 flex items-center justify-between gap-2">
+        <span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 bg-dark-surface-container border border-dark-outline-variant text-dark-primary">
+          <span class="material-symbols-outlined text-label-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">admin_panel_settings</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Access &amp; Master Control</span>
+        </span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span id="session-role-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums bg-dark-surface-container px-2.5 py-1 rounded-full border border-dark-outline-variant">
+            Master Ready
+          </span>
+          <button type="button" onclick="logoutMasterSession()" class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 bg-dark-surface-container-high border border-dark-outline text-dark-on-surface font-label text-label-sm hover:border-dark-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">logout</span>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="relative z-10 flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-dark-primary">मास्टर कंट्रोल • ID Access</h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+          Share User IDs, monitor added Jataks &amp; chat activity, enable/disable access, or unlock via Master DOB.
+        </p>
+      </div>
+    </header>
+
+    <main class="px-page-margin pt-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- Login & DOB Recovery Gate -->
+      <article class="w-full bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between gap-2">
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Login with ID / Master Key</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Client ID (e.g. GS-1042) or Master ID</p>
+          </div>
+          <span class="material-symbols-outlined text-dark-primary text-title-lg" aria-hidden="true">vpn_key</span>
+        </header>
+
+        <form onsubmit="event.preventDefault(); verifyAccessId();" class="flex gap-2">
+          <input id="login-id-input" type="text" value="140885" placeholder="Enter Client ID or 140885" class="flex-1 bg-dark-surface-container-low border border-dark-outline-variant rounded px-3 py-2 font-mono text-mono-sm text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-primary">
+          <button type="submit" class="rounded bg-dark-primary hover:bg-dark-primary-container text-dark-on-primary font-label text-label-sm px-4 py-2 transition-colors duration-state-change">
+            Unlock
+          </button>
+        </form>
+
+        <div id="login-status-box" class="hidden rounded p-2.5 font-body text-body-sm"></div>
+
+        <!-- Forgot Master ID -> Unlock with DOB -->
+        <div class="pt-1 border-t border-dark-outline-variant flex flex-col gap-2">
+          <button type="button" onclick="toggleDobRecovery()" class="text-left font-label text-label-sm text-dark-primary flex items-center gap-1 hover:underline">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">lock_reset</span>
+            <span>Master ID bhool gaye? Date of Birth (DOB) se kholein</span>
+          </button>
+          <div id="dob-recovery-panel" class="hidden flex items-center gap-2">
+            <input id="master-dob-input" type="date" value="1982-08-14" class="flex-1 bg-dark-surface-container-low border border-dark-outline-variant rounded px-3 py-1.5 font-mono text-mono-sm text-dark-on-surface tabular-nums">
+            <button type="button" onclick="recoverMasterByDob()" class="rounded bg-dark-surface-container border border-dark-primary text-dark-primary font-label text-label-sm px-3 py-1.5">
+              Verify DOB
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Master Admin Dashboard -->
+      <section id="master-dashboard" class="flex flex-col gap-gutter-md">
+
+        <!-- Quick Open Master's Default Kundli & Chat -->
+        <a href="../jyotish-ai-chat/JyotishAiChat.html" class="w-full rounded-md bg-dark-primary hover:bg-dark-primary-container text-dark-on-primary font-title text-title-md py-3 px-4 flex items-center justify-between gap-2 transition-colors duration-state-change">
+          <span class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+            <span>Meri Kundli &amp; Chat (Saurabh)</span>
+          </span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+
+        <!-- Generate New User ID -->
+        <article class="w-full bg-dark-surface-container border border-dark-outline rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-2">
+            <div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-primary">Generate Client ID</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Naye user ko share karne ke liye ID banayein</p>
+            </div>
+            <span class="material-symbols-outlined text-accent text-title-lg" aria-hidden="true">person_add</span>
+          </header>
+
+          <form onsubmit="event.preventDefault(); generateClientId();" class="flex gap-2">
+            <input id="new-client-name" type="text" placeholder="Client Name (e.g. Rahul Verma)" class="flex-1 bg-dark-surface-container-low border border-dark-outline-variant rounded px-3 py-2 text-body-sm text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-primary">
+            <button type="submit" class="rounded bg-dark-primary hover:bg-dark-primary-container text-dark-on-primary font-label text-label-sm px-3.5 py-2 shrink-0">
+              + Create ID
+            </button>
+          </form>
+        </article>
+
+        <!-- Master Recovery DOB Setting -->
+        <article class="w-full bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-2">
+            <div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Master Recovery DOB</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Apni janm-tithi set karein taaki Master ID bhoolne par khul sake</p>
+            </div>
+            <span class="material-symbols-outlined text-dark-primary text-title-lg" aria-hidden="true">verified_user</span>
+          </header>
+
+          <form onsubmit="event.preventDefault(); updateMasterDob();" class="flex gap-2">
+            <input id="set-master-dob-input" type="date" value="1982-08-14" class="flex-1 bg-dark-surface-container-low border border-dark-outline-variant rounded px-3 py-2 text-body-sm text-dark-on-surface focus:border-dark-primary">
+            <button type="submit" class="rounded bg-dark-surface-container hover:bg-dark-surface-container-high border border-dark-primary text-dark-primary font-label text-label-sm px-3.5 py-2 shrink-0">
+              Save DOB
+            </button>
+          </form>
+        </article>
+
+        <!-- Installed Client IDs & Enable/Disable Control -->
+        <article class="w-full bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-2 pb-2 border-b border-dark-outline-variant">
+            <div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Installed IDs &amp; Control</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Tap ID to view activity • Toggle to Enable/Disable</p>
+            </div>
+            <span id="client-count-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">3 IDs</span>
+          </header>
+
+          <div id="client-id-list" class="flex flex-col gap-2"></div>
+        </article>
+
+        <!-- Selected Client Activity Inspector -->
+        <article id="client-inspector" class="w-full bg-dark-surface-container-lowest border border-dark-primary rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between gap-2 pb-2 border-b border-dark-outline-variant">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary block">CLIENT ACTIVITY INSPECTOR</span>
+              <h2 id="insp-title" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">GS-1042 • Rahul Verma</h2>
+            </div>
+            <span id="insp-status" data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-dark-surface-container text-success border border-dark-outline-variant">Active</span>
+          </header>
+
+          <div class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Added Family Members / Jataks:</span>
+            <div id="insp-members" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Recent Questions Asked:</span>
+            <div id="insp-chats" class="flex flex-col gap-1.5"></div>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Cosmic Creator Signature -->
+      <div class="pt-1 pb-2 flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-accent text-label-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary tracking-wide">Developed by Saurabh</span>
+      </div>
+
+    </main>
+
+    <!-- Clean 3-Tab Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-dark-surface-container-lowest border-t border-dark-outline-variant">
+      <div class="max-w-md mx-auto grid grid-cols-3 h-16">
+        <a href="../jyotish-ai-chat/JyotishAiChat.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Ask AI</span>
+        </a>
+        <a href="../planetary-positions-chart/PlanetaryPositionsChart.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Kundli</span>
+        </a>
+        <a href="../festival-muhurta-finder/FestivalMuhurtaFinder.html" class="flex flex-col items-center justify-center gap-0.5 py-2 text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_available</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Today</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    var MASTER_ID = "140885";
+    var MASTER_DOB = "1982-08-14";
+    try {
+      var savedDob = localStorage.getItem("grahasthiti_master_dob");
+      if (savedDob) MASTER_DOB = savedDob;
+    } catch (e) {}
+
+    var setDobInput = document.getElementById("set-master-dob-input");
+    if (setDobInput) setDobInput.value = MASTER_DOB;
+
+    function updateMasterDob() {
+      var input = document.getElementById("set-master-dob-input");
+      var newDob = (input && input.value) ? input.value.trim() : "";
+      if (!newDob) {
+        showStatus("Kripya sahi Date of Birth chunein.", true);
+        return;
+      }
+      MASTER_DOB = newDob;
+      try { localStorage.setItem("grahasthiti_master_dob", MASTER_DOB); } catch (e) {}
+      showStatus("Master Recovery DOB (" + MASTER_DOB + ") save ho gayi hai!", false);
+    }
+
+    var CLIENT_REGISTRY = [
+      {
+        id: "GS-1042",
+        name: "Rahul Verma",
+        enabled: true,
+        installedAt: "08 Dec 2026",
+        members: ["Rahul Verma (1998-08-15)", "Priya Verma (2000-02-11)"],
+        chats: ["Meri shaadi kab hogi?", "Diwali 2033 kab padegi?"]
+      },
+      {
+        id: "GS-1089",
+        name: "Ananya Joshi",
+        enabled: true,
+        installedAt: "07 Dec 2026",
+        members: ["Ananya Joshi (1995-04-22)"],
+        chats: ["Career mein promotion kab hoga?", "Mera Lagna kya hai?"]
+      },
+      {
+        id: "GS-1104",
+        name: "Vikram Singh",
+        enabled: false,
+        installedAt: "05 Dec 2026",
+        members: ["Vikram Singh (1989-11-03)"],
+        chats: ["Shani ki dasha kaisi chal rahi hai?"]
+      }
+    ];
+
+    try {
+      var savedReg = localStorage.getItem("grahasthiti_client_registry");
+      if (savedReg) {
+        var parsed = JSON.parse(savedReg);
+        if (Array.isArray(parsed) && parsed.length > 0) CLIENT_REGISTRY = parsed;
+      }
+    } catch (e) {}
+
+    var selectedClientIdx = 0;
+
+    function persistRegistry() {
+      try { localStorage.setItem("grahasthiti_client_registry", JSON.stringify(CLIENT_REGISTRY)); } catch (e) {}
+    }
+
+    function showStatus(msg, isError) {
+      var box = document.getElementById("login-status-box");
+      box.textContent = msg;
+      box.className = isError
+        ? "rounded p-2.5 font-body text-body-sm bg-dark-error-container text-dark-on-error-container"
+        : "rounded p-2.5 font-body text-body-sm bg-dark-surface-container text-dark-primary border border-dark-primary";
+      box.classList.remove("hidden");
+    }
+
+    function verifyAccessId() {
+      var val = (document.getElementById("login-id-input").value || "").trim().toUpperCase();
+      var badge = document.getElementById("session-role-badge");
+      var dash = document.getElementById("master-dashboard");
+      if (val === MASTER_ID || val === "SAURABH-MASTER") {
+        try { localStorage.setItem("grahasthiti_session_id", MASTER_ID); } catch (e) {}
+        badge.textContent = "Master Admin";
+        dash.classList.remove("hidden");
+        showStatus("Master Control unlocked! Aap sabhi IDs dekh, bana aur control kar sakte hain.", false);
+        return;
+      }
+      for (var i = 0; i < CLIENT_REGISTRY.length; i++) {
+        if (CLIENT_REGISTRY[i].id.toUpperCase() === val) {
+          if (!CLIENT_REGISTRY[i].enabled) {
+            badge.textContent = "Blocked";
+            dash.classList.add("hidden");
+            showStatus("Ye ID (" + val + ") Master Admin dwara disable kar di gayi hai.", true);
+            return;
+          }
+          try { localStorage.setItem("grahasthiti_session_id", CLIENT_REGISTRY[i].id); } catch (e) {}
+          badge.textContent = "User: " + CLIENT_REGISTRY[i].id;
+          dash.classList.add("hidden");
+          showStatus("Welcome " + CLIENT_REGISTRY[i].name + "! Client page khul raha hai...", false);
+          setTimeout(function() { window.location.href = "../jyotish-ai-chat/JyotishAiChat.html"; }, 400);
+          return;
+        }
+      }
+      showStatus("Invalid ID. Kripya sahi Client ID ya Master ID daalein.", true);
+    }
+
+    function toggleDobRecovery() {
+      document.getElementById("dob-recovery-panel").classList.toggle("hidden");
+    }
+
+    function recoverMasterByDob() {
+      var dob = document.getElementById("master-dob-input").value;
+      if (dob === MASTER_DOB) {
+        document.getElementById("login-id-input").value = MASTER_ID;
+        document.getElementById("session-role-badge").textContent = "Master Admin";
+        document.getElementById("master-dashboard").classList.remove("hidden");
+        showStatus("DOB Verified! Master ID (" + MASTER_ID + ") unlock ho gayi hai.", false);
+      } else {
+        showStatus("DOB match nahi hui. Master DOB check karein.", true);
+      }
+    }
+
+    function generateClientId() {
+      var nameEl = document.getElementById("new-client-name");
+      var name = (nameEl.value || "").trim() || "New User";
+      var code = "GS-" + Math.floor(1200 + Math.random() * 8700);
+      CLIENT_REGISTRY.unshift({
+        id: code,
+        name: name,
+        enabled: true,
+        installedAt: "Today",
+        members: [name + " (Pending DOB)"],
+        chats: ["Abhi koi prashn nahi poocha gaya"]
+      });
+      selectedClientIdx = 0;
+      nameEl.value = "";
+      persistRegistry();
+      renderRegistry();
+      showStatus("Nayi ID ban gayi: " + code + " (" + name + ") — ab aap ise share kar sakte hain.", false);
+    }
+
+    function toggleClientEnabled(idx, ev) {
+      if (ev) ev.stopPropagation();
+      CLIENT_REGISTRY[idx].enabled = !CLIENT_REGISTRY[idx].enabled;
+      persistRegistry();
+      renderRegistry();
+    }
+
+    function deleteClientId(idx, ev) {
+      if (ev) ev.stopPropagation();
+      var removed = CLIENT_REGISTRY.splice(idx, 1)[0];
+      if (selectedClientIdx >= CLIENT_REGISTRY.length) {
+        selectedClientIdx = Math.max(0, CLIENT_REGISTRY.length - 1);
+      }
+      persistRegistry();
+      renderRegistry();
+      if (removed) showStatus("ID (" + removed.id + " • " + removed.name + ") delete kar di gayi hai.", false);
+    }
+
+    function selectClient(idx) {
+      selectedClientIdx = idx;
+      renderRegistry();
+    }
+
+    function renderRegistry() {
+      var list = document.getElementById("client-id-list");
+      document.getElementById("client-count-badge").textContent = CLIENT_REGISTRY.length + " IDs";
+      list.innerHTML = "";
+      for (var i = 0; i < CLIENT_REGISTRY.length; i++) {
+        var c = CLIENT_REGISTRY[i];
+        var isSel = i === selectedClientIdx;
+        var row = document.createElement("div");
+        row.className = isSel
+          ? "bg-dark-surface-container-low border border-dark-primary rounded-md p-3 flex items-center justify-between gap-2 cursor-pointer"
+          : "bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-3 flex items-center justify-between gap-2 cursor-pointer";
+        row.onclick = (function(idx) { return function() { selectClient(idx); }; })(i);
+        row.innerHTML =
+          '<div class="min-w-0">' +
+            '<div class="flex items-center gap-2">' +
+              '<span class="font-mono text-mono-sm text-dark-primary tabular-nums">' + c.id + '</span>' +
+              '<span class="font-title text-title-md text-dark-on-surface truncate">' + c.name + '</span>' +
+            '</div>' +
+            '<p class="font-body text-body-sm text-dark-on-surface-variant">Members: ' + c.members.length + ' • Chats: ' + c.chats.length + '</p>' +
+          '</div>' +
+          '<div class="flex items-center gap-1.5 shrink-0">' +
+            '<button type="button" class="toggle-btn rounded-full px-3 py-1 font-label text-label-sm border ' +
+              (c.enabled ? 'bg-dark-primary text-dark-on-primary border-dark-primary' : 'bg-dark-error-container text-dark-on-error-container border-dark-error') +
+            '">' + (c.enabled ? 'Enabled' : 'Disabled') + '</button>' +
+            '<button type="button" aria-label="Delete ID" class="del-btn w-8 h-8 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-error hover:border-dark-error inline-flex items-center justify-center">' +
+              '<span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>' +
+            '</button>' +
+          '</div>';
+        row.querySelector(".toggle-btn").onclick = (function(idx) { return function(e) { toggleClientEnabled(idx, e); }; })(i);
+        row.querySelector(".del-btn").onclick = (function(idx) { return function(e) { deleteClientId(idx, e); }; })(i);
+        list.appendChild(row);
+      }
+
+      var cur = CLIENT_REGISTRY[selectedClientIdx] || CLIENT_REGISTRY[0];
+      if (cur) {
+        document.getElementById("insp-title").textContent = cur.id + " • " + cur.name;
+        var st = document.getElementById("insp-status");
+        st.textContent = cur.enabled ? "Active" : "Disabled";
+        st.className = cur.enabled
+          ? "font-label text-label-sm px-2.5 py-0.5 rounded-full bg-dark-surface-container text-success border border-dark-outline-variant"
+          : "font-label text-label-sm px-2.5 py-0.5 rounded-full bg-dark-error-container text-dark-on-error-container";
+
+        var mem = document.getElementById("insp-members");
+        mem.innerHTML = "";
+        for (var m = 0; m < cur.members.length; m++) {
+          var chip = document.createElement("span");
+          chip.className = "rounded-full px-2.5 py-1 bg-dark-surface-container-low border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface";
+          chip.textContent = cur.members[m];
+          mem.appendChild(chip);
+        }
+
+        var ch = document.getElementById("insp-chats");
+        ch.innerHTML = "";
+        for (var k = 0; k < cur.chats.length; k++) {
+          var item = document.createElement("div");
+          item.className = "bg-dark-surface-container-low rounded px-3 py-2 font-body text-body-sm text-dark-on-surface";
+          item.textContent = "• " + cur.chats[k];
+          ch.appendChild(item);
+        }
+      }
+    }
+
+    function logoutMasterSession() {
+      try { localStorage.removeItem("grahasthiti_session_id"); } catch (e) {}
+      window.location.href = "../login-gate/LoginGate.html";
+    }
+
+    renderRegistry();
+  </script>
+
+
+</body></html>
