@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0F1222">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>ब्रह्मास्त्र • Brahmastra — Login</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F5B841',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'dark-primary': '#FFD99A',
+        'dark-on-primary': '#422C00',
+        'dark-primary-container': '#F5B841',
+        'dark-on-primary-container': '#422C00',
+        'dark-secondary': '#D0BCFF',
+        'dark-on-secondary': '#3C0091',
+        'dark-secondary-container': '#571BC1',
+        'dark-on-secondary-container': '#E9DDFF',
+        'dark-tertiary': '#B9E4FF',
+        'dark-on-tertiary': '#003549',
+        'dark-tertiary-container': '#004C68',
+        'dark-on-tertiary-container': '#C3E8FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1222',
+        'dark-on-background': '#E0E1F7',
+        'dark-surface': '#0F1222',
+        'dark-surface-dim': '#0A0D1C',
+        'dark-surface-bright': '#353849',
+        'dark-surface-container-lowest': '#0A0D1C',
+        'dark-surface-container-low': '#181B2A',
+        'dark-surface-container': '#1C1F2E',
+        'dark-surface-container-high': '#262939',
+        'dark-surface-container-highest': '#313445',
+        'dark-on-surface': '#E0E1F7',
+        'dark-surface-variant': '#504535',
+        'dark-on-surface-variant': '#D4C4AF',
+        'dark-outline': '#9C8F7B',
+        'dark-outline-variant': '#504535',
+        'dark-inverse-surface': '#E0E1F7',
+        'dark-inverse-on-surface': '#2D2F40',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Rozha One"', 'sans-serif'],
+        'headline': ['"Rozha One"', 'sans-serif'],
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Noto+Sans:wght@400;500;600;700&amp;family=Rozha+One&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    html, body { overscroll-behavior-y: contain; -webkit-tap-highlight-color: transparent; }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle;
+    }
+    @keyframes twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.3); } }
+    @keyframes slowOrbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes brahmastraShimmer { 0%, 100% { opacity: 0.3; transform: scale(0.94); } 50% { opacity: 0.95; transform: scale(1.08); } }
+    @keyframes brahmastraSpark { 0% { opacity: 0; transform: translateY(28px) scale(0.6); } 45% { opacity: 1; transform: translateY(0px) scale(1.15); } 100% { opacity: 0; transform: translateY(-36px) scale(0.6); } }
+    .star-twinkle { animation: twinkle 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .star-twinkle-delay { animation: twinkle 3.4s ease-in-out 0.9s infinite; transform-box: fill-box; transform-origin: center; }
+    .astrolabe-spin { animation: slowOrbit 26s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .brahmastra-glow { animation: brahmastraShimmer 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .brahmastra-spark { animation: brahmastraSpark 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-surface font-body antialiased select-none" data-offline-engine="true">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-dark-background relative overflow-hidden flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Full-Width Stationary Mahadev & Brahmastra Artwork with Unobstructed Mahadev -->
+    <main class="relative w-full flex-1 flex flex-col items-center justify-start">
+      <div class="relative w-full aspect-[3/4] overflow-hidden bg-dark-surface-container-lowest">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDvjoY7gYxFP7HtLm85lZ7WwCQAJ0SWFA8n6RvKFGHmv_pz2cdHKY-jJRAJBnsnKKoR_SHuHj2S_UnOCypGGyjYHLk3YKKzui1au3wmBjXp3XnF01nLkQQ_vBNNMEJSzw_gGo_lc6rrUdFI8KS8Y4LnlDk6mEB_yMTbsjZYHwZU3my8CSmfmoL3BMlvtgYMb7UOHV_lbTzsq47_LtQ3qqNuialuHbivWvsi5yrFWIDiXPkdYnOFckTo_iMu66o" alt="Mahadev and Brahmastra Cosmic Jyotish" class="w-full h-full object-cover">
+
+        <!-- Focused Top Brahmastra Shimmer & Outer Sky Twinkle (Mahadev Remains 100% Clear) -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 300 400" aria-hidden="true">
+          <g class="astrolabe-spin" style="transform-origin: 150px 88px;">
+            <circle cx="150" cy="88" r="76" fill="none" stroke="#FFD99A" stroke-width="1" stroke-dasharray="4 8" opacity="0.55"></circle>
+            <circle cx="150" cy="12" r="3.4" fill="#F5B841"></circle>
+            <circle cx="226" cy="88" r="2.8" fill="#B9E4FF"></circle>
+            <circle cx="74" cy="88" r="2.8" fill="#FFB4AB"></circle>
+          </g>
+
+          <g class="brahmastra-glow" style="transform-origin: 150px 88px;">
+            <circle cx="150" cy="88" r="30" fill="none" stroke="#FFD99A" stroke-width="1.6" opacity="0.8"></circle>
+            <path d="M150 22 L153 84 L150 148 L147 84 Z" fill="#FFD99A" opacity="0.4"></path>
+          </g>
+          <g class="brahmastra-spark" style="transform-origin: 150px 84px;">
+            <polygon points="150,24 153,32 161,35 153,38 150,46 147,38 139,35 147,32" fill="#FFD99A"></polygon>
+          </g>
+
+          <circle cx="38" cy="40" r="2" fill="#FFD99A" class="star-twinkle"></circle>
+          <circle cx="262" cy="52" r="2.2" fill="#B9E4FF" class="star-twinkle-delay"></circle>
+          <circle cx="28" cy="146" r="1.8" fill="#F5B841" class="star-twinkle-delay"></circle>
+          <circle cx="272" cy="140" r="2" fill="#D0BCFF" class="star-twinkle"></circle>
+        </svg>
+      </div>
+
+      <!-- Clean Login ID Input Only -->
+      <section class="w-full px-page-margin pt-3 pb-4 flex flex-col gap-3 bg-dark-background">
+        <form onsubmit="event.preventDefault(); enterWithId();" class="flex flex-col gap-2.5">
+          <input id="gate-id-input" type="text" placeholder="Login ID daalein..." class="w-full bg-dark-surface-container-low border border-dark-outline-variant rounded-md px-4 py-3 text-center font-mono text-title-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+          <button type="submit" class="w-full rounded-md bg-dark-primary hover:bg-dark-primary-container text-dark-on-primary font-title text-title-md py-3 px-4 transition-colors duration-state-change flex items-center justify-center gap-2">
+            <span>Open • प्रवेश करें</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+
+        <p id="gate-error-msg" class="hidden text-center font-body text-body-sm text-dark-error"></p>
+      </section>
+    </main>
+
+    <!-- Creator Signature -->
+    <footer class="relative z-10 pb-4 flex items-center justify-center gap-2">
+      <span class="material-symbols-outlined text-accent text-label-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary tracking-wide">Brahmastra • Developed by Saurabh</span>
+    </footer>
+
+  </div>
+
+  <script>
+    function enterWithId() {
+      var inp = document.getElementById("gate-id-input");
+      var err = document.getElementById("gate-error-msg");
+      var val = (inp && inp.value ? inp.value : "").trim().toUpperCase();
+
+      if (!val) {
+        err.textContent = "Kripya apni Login ID daalein.";
+        err.classList.remove("hidden");
+        return;
+      }
+
+      if (val === "140885" || val === "SAURABH-MASTER") {
+        var saurabhDefault = {
+          name: "Saurabh",
+          date: "1982-08-14",
+          time: "15:30",
+          city: "Kanpur",
+          lat: 26.4499,
+          lon: 80.3319
+        };
+        try {
+          localStorage.setItem("grahasthiti_session_id", "140885");
+          localStorage.setItem("grahasthiti_active_jatak", JSON.stringify(saurabhDefault));
+          var existingSaved = JSON.parse(localStorage.getItem("grahasthiti_saved_jataks") || "[]");
+          var hasSaurabh = Array.isArray(existingSaved) && existingSaved.some(function(x) { return x.name === "Saurabh" && x.date === "1982-08-14"; });
+          if (!hasSaurabh) {
+            existingSaved = Array.isArray(existingSaved) ? existingSaved : [];
+            existingSaved.unshift(saurabhDefault);
+            localStorage.setItem("grahasthiti_saved_jataks", JSON.stringify(existingSaved));
+          }
+        } catch (e) {}
+        err.classList.add("hidden");
+        window.location.href = "../master-control/MasterControl.html";
+        return;
+      }
+
+      var reg = [
+        { id: "GS-1042", name: "Rahul Verma", enabled: true },
+        { id: "GS-1089", name: "Ananya Joshi", enabled: true },
+        { id: "GS-1104", name: "Vikram Singh", enabled: false }
+      ];
+      try {
+        var raw = localStorage.getItem("grahasthiti_client_registry");
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) reg = parsed;
+        }
+      } catch (e) {}
+
+      for (var i = 0; i < reg.length; i++) {
+        if (reg[i].id.toUpperCase() === val) {
+          if (!reg[i].enabled) {
+            err.textContent = "Ye ID band kar di gayi hai. Master se sampark karein.";
+            err.classList.remove("hidden");
+            return;
+          }
+          try {
+            localStorage.setItem("grahasthiti_session_id", reg[i].id);
+            var clientDef = localStorage.getItem("grahasthiti_client_default_" + reg[i].id);
+            if (clientDef) {
+              localStorage.setItem("grahasthiti_active_jatak", clientDef);
+            } else {
+              localStorage.removeItem("grahasthiti_active_jatak");
+            }
+          } catch (e) {}
+          err.classList.add("hidden");
+          window.location.href = "../jyotish-ai-chat/JyotishAiChat.html";
+          return;
+        }
+      }
+
+      err.textContent = "Galat ID. Sahi Client ID ya Master ID daalein.";
+      err.classList.remove("hidden");
+    }
+  </script>
+
+
+</body></html>
