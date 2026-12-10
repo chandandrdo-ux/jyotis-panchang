@@ -1,0 +1,687 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birth Details Form — GrahaSthiti</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F5B841',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'dark-primary': '#FFD99A',
+        'dark-on-primary': '#422C00',
+        'dark-primary-container': '#F5B841',
+        'dark-on-primary-container': '#422C00',
+        'dark-secondary': '#D0BCFF',
+        'dark-on-secondary': '#3C0091',
+        'dark-secondary-container': '#571BC1',
+        'dark-on-secondary-container': '#E9DDFF',
+        'dark-tertiary': '#B9E4FF',
+        'dark-on-tertiary': '#003549',
+        'dark-tertiary-container': '#004C68',
+        'dark-on-tertiary-container': '#C3E8FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1222',
+        'dark-on-background': '#E0E1F7',
+        'dark-surface': '#0F1222',
+        'dark-surface-dim': '#0A0D1C',
+        'dark-surface-bright': '#353849',
+        'dark-surface-container-lowest': '#0A0D1C',
+        'dark-surface-container-low': '#181B2A',
+        'dark-surface-container': '#1C1F2E',
+        'dark-surface-container-high': '#262939',
+        'dark-surface-container-highest': '#313445',
+        'dark-on-surface': '#E0E1F7',
+        'dark-surface-variant': '#504535',
+        'dark-on-surface-variant': '#D4C4AF',
+        'dark-outline': '#9C8F7B',
+        'dark-outline-variant': '#504535',
+        'dark-inverse-surface': '#E0E1F7',
+        'dark-inverse-on-surface': '#2D2F40',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Rozha One"', 'sans-serif'],
+        'headline': ['"Rozha One"', 'sans-serif'],
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;family=Noto+Sans:wght@400;500;600;700&amp;family=Rozha+One&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle;
+    }
+    @keyframes twinkle { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+    @keyframes slowOrbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .star-twinkle { animation: twinkle 3.2s ease-in-out infinite; }
+    .star-twinkle-delay { animation: twinkle 4.4s ease-in-out 1.1s infinite; }
+    .astrolabe-spin { animation: slowOrbit 48s linear infinite; transform-box: fill-box; transform-origin: center; }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-dark-background flex flex-col justify-between pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <main class="flex flex-col gap-gutter-md">
+      <!-- Brahmand Cosmic Hero Header -->
+      <header class="relative w-full h-52 overflow-hidden bg-dark-surface-container-lowest border-b border-dark-outline-variant">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAO5pnV226GDZap0VDh079t_dlu2XoWoZz0iqaSztfLsRTsK9YU3inEY0NwZ_Rjbxe5WDcanI7ItE1Oq8M6Fb-KQspk-GdEjfFcx_Kur-K6xt6yxtX3C3jKfDqpi4tu8v_izC0k9Cf1z87tmBGJDDPr7ZSqbOP5LsphWSt6vPYfMVUKd6XSzB0MJPXoanCrmBjrKAKqLzxspBZS4KYegtgvcmYJQ9__opoBiCWkZK_I72Emri7WkpWLpiSpwGC4X0-irsfJzUI" alt="Celestial sunrise and zodiac orbital rings" class="w-full h-full object-cover object-center opacity-25">
+        <div class="absolute inset-0 bg-gradient-to-t from-dark-background via-dark-surface-container-lowest/80 to-dark-surface-container-lowest/50"></div>
+        <!-- Cosmic Starfield, Rotating Astrolabe & Orbiting Navagraha -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 390 208" aria-hidden="true">
+          <circle cx="32" cy="28" r="1.4" fill="#FFD99A" class="star-twinkle"></circle>
+          <circle cx="88" cy="58" r="1" fill="#D0BCFF" class="star-twinkle-delay"></circle>
+          <circle cx="148" cy="22" r="1.8" fill="#F5B841" class="star-twinkle"></circle>
+          <circle cx="204" cy="48" r="1.1" fill="#E0E1F7" class="star-twinkle-delay"></circle>
+          <circle cx="268" cy="18" r="1.4" fill="#FFD99A" class="star-twinkle"></circle>
+          <circle cx="358" cy="34" r="1.6" fill="#F5B841" class="star-twinkle-delay"></circle>
+          <circle cx="332" cy="142" r="1.2" fill="#D0BCFF" class="star-twinkle"></circle>
+          <circle cx="56" cy="154" r="1.3" fill="#FFD99A" class="star-twinkle-delay"></circle>
+          <g class="astrolabe-spin" opacity="0.65">
+            <circle cx="315" cy="98" r="72" fill="none" stroke="#F5B841" stroke-width="1" stroke-dasharray="4 6"></circle>
+            <circle cx="315" cy="26" r="4.5" fill="#F5B841"></circle>
+            <circle cx="387" cy="98" r="3.5" fill="#FFB4AB"></circle>
+            <circle cx="243" cy="98" r="3" fill="#B9E4FF"></circle>
+          </g>
+          <g class="astrolabe-spin" style="animation-duration: 28s; animation-direction: reverse;" opacity="0.55">
+            <circle cx="315" cy="98" r="46" fill="none" stroke="#D0BCFF" stroke-width="0.9" stroke-dasharray="2 5"></circle>
+            <circle cx="315" cy="52" r="3.5" fill="#D0BCFF"></circle>
+            <circle cx="361" cy="98" r="2.8" fill="#FFD99A"></circle>
+          </g>
+        </svg>
+
+        <div class="absolute inset-0 p-page-margin flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2">
+            <!-- COMPONENT: chip-with-icon -->
+            <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface">
+              <span class="material-symbols-outlined text-label-lg text-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">offline_pin</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Offline Engine Ready</span>
+            </button>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <a href="../master-control/MasterControl.html" aria-label="Master Access Control" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-primary hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">admin_panel_settings</span>
+              </a>
+              <button id="lang-toggle-btn" type="button" onclick="toggleAppLang()" class="inline-flex items-center rounded-full px-2.5 py-1 bg-dark-surface-container border border-dark-outline-variant text-dark-primary font-label text-label-sm hover:bg-dark-surface-container-high transition-colors duration-state-change">हिन्दी</button>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums bg-dark-surface-container px-2.5 py-1 rounded-full border border-dark-outline-variant">
+                10K BCE–10K CE
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <!-- COMPONENT: typography-display -->
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-dark-primary">ग्रह स्थिति • GrahaSthiti</h1>
+            <p id="birth-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant text-pretty">
+              Enter native birth details for offline North Indian Kundli &amp; planetary positions.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Stack -->
+      <div class="px-page-margin flex flex-col gap-gutter-md">
+
+        <!-- Saved Jataks Popup Trigger & New User Strip -->
+        <section aria-label="Saved Jataks and New User" class="bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md p-3 flex items-center justify-between gap-2">
+          <button id="btn-open-saved" type="button" onclick="openSavedModal()" class="flex items-center gap-2 text-left hover:text-dark-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-dark-primary text-title-lg" aria-hidden="true">folder_shared</span>
+            <div>
+              <span id="saved-count-label" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface block">Saved Jataks (2)</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Tap to view, edit or delete</span>
+            </div>
+          </button>
+          <button id="btn-new-user" type="button" onclick="startNewUser()" class="inline-flex items-center gap-1 rounded-full px-3 py-1.5 bg-dark-primary text-dark-on-primary font-label text-label-sm hover:bg-dark-primary-container transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">person_add</span>
+            <span>+ New User</span>
+          </button>
+        </section>
+
+        <!-- Segmented Mode Toggle: Basic / Advanced (Lat-Long) -->
+        <div role="tablist" aria-label="Calculation input mode" class="grid grid-cols-2 p-1 bg-dark-surface-container rounded-md border border-dark-outline-variant gap-1">
+          <button id="tab-basic" role="tab" aria-selected="true" type="button" onclick="setMode(&#39;basic&#39;)" class="py-2 px-3 rounded bg-dark-surface-container-lowest text-dark-primary border border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Basic • सामान्य</span>
+          </button>
+          <button id="tab-advanced" role="tab" aria-selected="false" type="button" onclick="setMode(&#39;advanced&#39;)" class="py-2 px-3 rounded text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Advanced • उन्नत</span>
+          </button>
+        </div>
+
+        <!-- Grouped Birth Details Card -->
+        <!-- COMPONENT: card-outlined -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="w-full bg-dark-surface-container-lowest border border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-2 pb-gutter-sm border-b border-dark-outline-variant">
+            <div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Jatak Birth Details</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">जातक का जन्म विवरण</p>
+            </div>
+            <span class="material-symbols-outlined text-accent text-headline-md" aria-hidden="true">wb_sunny</span>
+          </header>
+
+          <!-- Jatak Name -->
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="w-full flex flex-col gap-1.5">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Jatak Name / जातक का नाम</span>
+            <input id="input-name" type="text" value="Aarav Sharma" placeholder="e.g. Aarav Sharma" class="w-full bg-dark-surface-container-low border border-dark-outline-variant rounded px-3.5 py-2.5 text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:bg-dark-surface-container-lowest focus:border-dark-primary focus:ring-1 focus:ring-dark-primary transition-colors duration-state-change">
+          </label>
+
+          <!-- Date & Time 2-Column Grid -->
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <!-- Birth Date -->
+            <!-- COMPONENT: input-field-icon -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full flex flex-col gap-1.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Birth Date / तिथि</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-2.5 text-dark-primary text-title-md pointer-events-none" aria-hidden="true">calendar_month</span>
+                <input id="input-date" type="date" value="1991-05-15" class="w-full bg-dark-surface-container-low border border-dark-outline-variant rounded pl-9 pr-2 py-2.5 font-mono text-mono-sm text-dark-on-surface tabular-nums focus:bg-dark-surface-container-lowest focus:border-dark-primary focus:ring-1 focus:ring-dark-primary transition-colors duration-state-change">
+              </div>
+            </label>
+
+            <!-- Birth Time -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full flex flex-col gap-1.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Birth Time / समय</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-2.5 text-dark-primary text-title-md pointer-events-none" aria-hidden="true">schedule</span>
+                <input id="input-time" type="time" value="10:30" class="w-full bg-dark-surface-container-low border border-dark-outline-variant rounded pl-9 pr-2 py-2.5 font-mono text-mono-sm text-dark-on-surface tabular-nums focus:bg-dark-surface-container-lowest focus:border-dark-primary focus:ring-1 focus:ring-dark-primary transition-colors duration-state-change">
+              </div>
+            </label>
+          </div>
+
+          <!-- Birth Place Selector -->
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Birth Place / जन्म स्थान</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">3,000+ Cities Offline</span>
+            </div>
+
+            <!-- COMPONENT: card-interactive -->
+            <div id="city-selector-trigger" role="button" tabindex="0" onclick="openCityModal()" onkeydown="if(event.key===&#39;Enter&#39;||event.key===&#39; &#39;){event.preventDefault();openCityModal();}" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full bg-dark-surface-container-low hover:bg-dark-surface-container border border-dark-outline-variant rounded-md p-3 flex items-center justify-between gap-gutter-sm cursor-pointer transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-dark-primary text-headline-md" aria-hidden="true">location_on</span>
+                <div>
+                  <h3 id="selected-city-name" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Ujjain, Madhya Pradesh</h3>
+                  <p id="selected-city-coords" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">23°11&#39; N • 75°47&#39; E • LMT -1610.76s</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+            </div>
+
+            <!-- Quick City Preset Chips -->
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <!-- COMPONENT: chip-filter -->
+              <button type="button" data-city="Ujjain" onclick="selectPresetCity(&#39;Ujjain&#39;)" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="preset-chip inline-flex items-center rounded-full px-3 py-1 bg-dark-primary text-dark-on-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Ujjain</span>
+              </button>
+              <button type="button" data-city="Varanasi" onclick="selectPresetCity(&#39;Varanasi&#39;)" data-component-id="chip-filter-unselected" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="preset-chip inline-flex items-center rounded-full px-3 py-1 bg-dark-surface-container-low hover:bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Varanasi</span>
+              </button>
+              <button type="button" data-city="New Delhi" onclick="selectPresetCity(&#39;New Delhi&#39;)" data-component-id="chip-filter-unselected" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="preset-chip inline-flex items-center rounded-full px-3 py-1 bg-dark-surface-container-low hover:bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">New Delhi</span>
+              </button>
+              <button type="button" data-city="Ayodhya" onclick="selectPresetCity(&#39;Ayodhya&#39;)" data-component-id="chip-filter-unselected" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="preset-chip inline-flex items-center rounded-full px-3 py-1 bg-dark-surface-container-low hover:bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Ayodhya</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Advanced Geodetic Panel (Hidden in Basic mode) -->
+          <div id="advanced-panel" class="hidden pt-gutter-sm border-t border-dark-outline-variant flex flex-col gap-gutter-sm">
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Latitude (Dec)</span>
+                <input id="input-lat" type="number" step="0.0001" value="23.1765" class="w-full bg-dark-surface-container-low border border-dark-outline-variant rounded px-3 py-2 font-mono text-mono-sm text-dark-on-surface tabular-nums focus:bg-dark-surface-container-lowest focus:border-dark-primary">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Longitude (Dec)</span>
+                <input id="input-lon" type="number" step="0.0001" value="75.7885" class="w-full bg-dark-surface-container-low border border-dark-outline-variant rounded px-3 py-2 font-mono text-mono-sm text-dark-on-surface tabular-nums focus:bg-dark-surface-container-lowest focus:border-dark-primary">
+              </label>
+            </div>
+            <div class="flex items-center justify-between bg-dark-surface-container-low rounded px-3 py-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Ayanamsha System</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">Lahiri Chitrapaksha</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Offline Ephemeris Summary Strip -->
+        <!-- COMPONENT: card-filled -->
+        <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="w-full bg-dark-surface-container-low rounded-md p-3.5 border border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-accent text-title-lg" aria-hidden="true">explore</span>
+            <div>
+              <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">North Indian Diamond Kundli</h3>
+              <p id="live-palbha-readout" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">Palbha 5.17 • IST +05:30</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-dark-primary text-title-lg" aria-hidden="true">verified</span>
+        </article>
+
+        <!-- Primary Action Button -->
+        <!-- COMPONENT: button-with-icon -->
+        <button id="btn-calculate" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="computePreview()" class="w-full inline-flex items-center justify-center gap-2 bg-dark-primary hover:bg-dark-primary-container text-dark-on-primary rounded-md px-6 py-3.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Calculate Graha Position / ग्रह स्थिति देखें</span>
+        </button>
+
+        <!-- Cosmic Creator Signature -->
+        <div class="pt-1 pb-2 flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-accent text-label-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary tracking-wide">Developed by Saurabh</span>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Unified 4-Tab Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-dark-surface-container-lowest border-t border-dark-outline-variant">
+      <div class="max-w-md mx-auto grid grid-cols-4">
+        <a href="../birth-details-form/BirthDetailsForm.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-2.5 text-dark-primary bg-dark-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">edit_calendar</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Birth</span>
+        </a>
+        <a href="../planetary-positions-chart/PlanetaryPositionsChart.html" class="flex flex-col items-center justify-center gap-0.5 py-2.5 text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Kundli</span>
+        </a>
+        <a href="../festival-muhurta-finder/FestivalMuhurtaFinder.html" class="flex flex-col items-center justify-center gap-0.5 py-2.5 text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_available</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Festivals</span>
+        </a>
+        <a href="../jyotish-ai-chat/JyotishAiChat.html" class="flex flex-col items-center justify-center gap-0.5 py-2.5 text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">AI Chat</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- Offline City Picker Modal -->
+  <div id="city-modal" class="hidden fixed inset-0 z-40 bg-dark-on-surface/50 flex items-end justify-center">
+    <div class="w-full max-w-md bg-dark-surface-container-lowest rounded-t-xl border-t border-dark-outline-variant p-page-margin flex flex-col gap-gutter-sm max-h-[663px]" data-stitch-vh="max-h-[663px]===max-h-[75vh]">
+      <div class="flex items-center justify-between gap-2 pb-2 border-b border-dark-outline-variant">
+        <div>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Geodetic Atlas (Offline)</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">शहर चुनें • Select Birth City</p>
+        </div>
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="closeCityModal()" aria-label="Close city picker" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container-low hover:bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Search + State Filter -->
+      <input id="city-search-input" type="search" oninput="renderCityList()" placeholder="Search city (e.g. Kanpur, Ujjain, Varanasi)..." class="w-full bg-dark-surface-container-low border border-dark-outline-variant rounded px-3.5 py-2 text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:bg-dark-surface-container-lowest focus:border-dark-primary">
+
+      <div id="state-filter-row" class="flex items-center gap-2 overflow-x-auto pb-1">
+        <button type="button" onclick="setStateFilter(&#39;All&#39;)" class="state-pill shrink-0 rounded-full px-3 py-1 bg-dark-primary text-dark-on-primary font-label text-label-sm">All States</button>
+        <button type="button" onclick="setStateFilter(&#39;Madhya Pradesh&#39;)" class="state-pill shrink-0 rounded-full px-3 py-1 bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant font-label text-label-sm">Madhya Pradesh</button>
+        <button type="button" onclick="setStateFilter(&#39;Uttar Pradesh&#39;)" class="state-pill shrink-0 rounded-full px-3 py-1 bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant font-label text-label-sm">Uttar Pradesh</button>
+        <button type="button" onclick="setStateFilter(&#39;Delhi&#39;)" class="state-pill shrink-0 rounded-full px-3 py-1 bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant font-label text-label-sm">Delhi</button>
+        <button type="button" onclick="setStateFilter(&#39;Maharashtra&#39;)" class="state-pill shrink-0 rounded-full px-3 py-1 bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant font-label text-label-sm">Maharashtra</button>
+      </div>
+
+      <div id="city-list-container" class="flex flex-col gap-2 overflow-y-auto pr-1 max-h-64"></div>
+    </div>
+  </div>
+
+  <!-- Offline Ephemeris Quick Confirmation Sheet -->
+  <div id="calc-toast" class="hidden fixed inset-0 z-50 bg-dark-on-surface/50 flex items-center justify-center p-page-margin">
+    <div class="w-full max-w-sm bg-dark-surface-container-lowest rounded-md border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-2">
+        <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-primary">Ephemeris Ready • गणना तैयार</h3>
+        <button type="button" onclick="closeCalcToast()" aria-label="Close summary" class="text-dark-on-surface-variant hover:text-dark-on-surface">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="calc-summary-text" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface"></p>
+      <div id="calc-mono-box" class="bg-dark-surface-container-low rounded p-3 font-mono text-mono-sm text-dark-on-surface tabular-nums"></div>
+      <button type="button" onclick="closeCalcToast()" class="w-full bg-dark-primary text-dark-on-primary rounded-md py-2.5 font-label text-label-lg">Done • ठीक है</button>
+    </div>
+  </div>
+
+  <!-- Saved Jataks Popup Modal (View, Edit, Delete) -->
+  <div id="saved-modal" class="hidden fixed inset-0 z-50 bg-dark-on-surface/50 flex items-center justify-center p-page-margin">
+    <div class="w-full max-w-md bg-dark-surface-container-lowest rounded-md border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm max-h-[707px]" data-stitch-vh="max-h-[707px]===max-h-[80vh]">
+      <div class="flex items-center justify-between gap-2 pb-2 border-b border-dark-outline-variant">
+        <div>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Saved Jataks • सहेजे गए जातक</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Tap a profile to load, edit, or delete</p>
+        </div>
+        <button type="button" onclick="closeSavedModal()" aria-label="Close saved Jataks" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="saved-modal-list" class="flex flex-col gap-2 overflow-y-auto max-h-80"></div>
+    </div>
+  </div>
+
+  <script>
+    var GEODETIC_ATLAS = [
+      { city: "Ujjain", state: "Madhya Pradesh", latStr: "23°11' N", lonStr: "75°47' E", lat: 23.1765, lon: 75.7885, lmt: -1610.76, palbha: 5.17 },
+      { city: "Varanasi", state: "Uttar Pradesh", latStr: "25°19' N", lonStr: "82°58' E", lat: 25.3176, lon: 82.9739, lmt: 113.74, palbha: 5.72 },
+      { city: "Ayodhya", state: "Uttar Pradesh", latStr: "26°48' N", lonStr: "82°12' E", lat: 26.7922, lon: 82.1998, lmt: -72.05, palbha: 6.10 },
+      { city: "New Delhi", state: "Delhi", latStr: "28°37' N", lonStr: "77°13' E", lat: 28.6139, lon: 77.2090, lmt: -1269.84, palbha: 6.59 },
+      { city: "Kanpur", state: "Uttar Pradesh", latStr: "26°27' N", lonStr: "80°20' E", lat: 26.4499, lon: 80.3319, lmt: -520.34, palbha: 6.01 },
+      { city: "Prayagraj", state: "Uttar Pradesh", latStr: "25°26' N", lonStr: "81°51' E", lat: 25.4358, lon: 81.8463, lmt: -156.89, palbha: 5.75 },
+      { city: "Lucknow", state: "Uttar Pradesh", latStr: "26°51' N", lonStr: "80°57' E", lat: 26.8467, lon: 80.9462, lmt: -372.91, palbha: 6.12 },
+      { city: "Mathura", state: "Uttar Pradesh", latStr: "27°30' N", lonStr: "77°40' E", lat: 27.4924, lon: 77.6737, lmt: -1158.31, palbha: 6.29 },
+      { city: "Bhopal", state: "Madhya Pradesh", latStr: "23°16' N", lonStr: "77°25' E", lat: 23.2599, lon: 77.4126, lmt: -1220.98, palbha: 5.19 },
+      { city: "Indore", state: "Madhya Pradesh", latStr: "22°43' N", lonStr: "75°51' E", lat: 22.7196, lon: 75.8577, lmt: -1594.15, palbha: 5.05 },
+      { city: "Mumbai", state: "Maharashtra", latStr: "19°04' N", lonStr: "72°53' E", lat: 19.0760, lon: 72.8777, lmt: -2309.35, palbha: 4.15 },
+      { city: "Pune", state: "Maharashtra", latStr: "18°31' N", lonStr: "73°51' E", lat: 18.5204, lon: 73.8567, lmt: -2074.39, palbha: 4.02 }
+    ];
+
+    var activeStateFilter = "All";
+    var selectedCity = GEODETIC_ATLAS[0];
+
+    function setMode(mode) {
+      var tabBasic = document.getElementById("tab-basic");
+      var tabAdv = document.getElementById("tab-advanced");
+      var advPanel = document.getElementById("advanced-panel");
+      if (mode === "advanced") {
+        tabAdv.setAttribute("aria-selected", "true");
+        tabBasic.setAttribute("aria-selected", "false");
+        tabAdv.className = "py-2 px-3 rounded bg-dark-surface-container-lowest text-dark-primary border border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change";
+        tabBasic.className = "py-2 px-3 rounded text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change";
+        advPanel.classList.remove("hidden");
+      } else {
+        tabBasic.setAttribute("aria-selected", "true");
+        tabAdv.setAttribute("aria-selected", "false");
+        tabBasic.className = "py-2 px-3 rounded bg-dark-surface-container-lowest text-dark-primary border border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change";
+        tabAdv.className = "py-2 px-3 rounded text-dark-on-surface-variant hover:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change";
+        advPanel.classList.add("hidden");
+      }
+    }
+
+    function applyCity(item) {
+      selectedCity = item;
+      document.getElementById("selected-city-name").textContent = item.city + ", " + item.state;
+      document.getElementById("selected-city-coords").textContent = item.latStr + " • " + item.lonStr + " • LMT " + item.lmt + "s";
+      document.getElementById("live-palbha-readout").textContent = "Palbha " + item.palbha.toFixed(2) + " • IST +05:30";
+      document.getElementById("input-lat").value = item.lat;
+      document.getElementById("input-lon").value = item.lon;
+
+      var chips = document.querySelectorAll(".preset-chip");
+      for (var i = 0; i < chips.length; i++) {
+        var isMatch = chips[i].getAttribute("data-city") === item.city;
+        chips[i].setAttribute("aria-pressed", isMatch ? "true" : "false");
+        chips[i].className = isMatch
+          ? "preset-chip inline-flex items-center rounded-full px-3 py-1 bg-dark-primary text-dark-on-primary transition-colors duration-state-change"
+          : "preset-chip inline-flex items-center rounded-full px-3 py-1 bg-dark-surface-container-low hover:bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant transition-colors duration-state-change";
+      }
+    }
+
+    function selectPresetCity(name) {
+      for (var i = 0; i < GEODETIC_ATLAS.length; i++) {
+        if (GEODETIC_ATLAS[i].city === name) {
+          applyCity(GEODETIC_ATLAS[i]);
+          break;
+        }
+      }
+    }
+
+    function openCityModal() {
+      document.getElementById("city-modal").classList.remove("hidden");
+      renderCityList();
+    }
+
+    function closeCityModal() {
+      document.getElementById("city-modal").classList.add("hidden");
+    }
+
+    function setStateFilter(st) {
+      activeStateFilter = st;
+      var pills = document.querySelectorAll(".state-pill");
+      for (var i = 0; i < pills.length; i++) {
+        var label = pills[i].textContent;
+        var active = (st === "All" && label === "All States") || label === st;
+        pills[i].className = active
+          ? "state-pill shrink-0 rounded-full px-3 py-1 bg-dark-primary text-dark-on-primary font-label text-label-sm"
+          : "state-pill shrink-0 rounded-full px-3 py-1 bg-dark-surface-container-low text-dark-on-surface border border-dark-outline-variant font-label text-label-sm";
+      }
+      renderCityList();
+    }
+
+    function renderCityList() {
+      var q = (document.getElementById("city-search-input").value || "").toLowerCase();
+      var container = document.getElementById("city-list-container");
+      container.innerHTML = "";
+      for (var i = 0; i < GEODETIC_ATLAS.length; i++) {
+        var c = GEODETIC_ATLAS[i];
+        if (activeStateFilter !== "All" && c.state !== activeStateFilter) continue;
+        if (q && c.city.toLowerCase().indexOf(q) === -1 && c.state.toLowerCase().indexOf(q) === -1) continue;
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "w-full text-left bg-dark-surface-container-low hover:bg-dark-surface-container border border-dark-outline-variant rounded px-3.5 py-2.5 flex items-center justify-between gap-2";
+        btn.innerHTML = '<div><div class="font-title text-title-md text-dark-on-surface">' + c.city + ', ' + c.state + '</div><div class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">' + c.latStr + ' • ' + c.lonStr + '</div></div><span class="font-mono text-mono-sm text-dark-primary tabular-nums">LMT ' + c.lmt + 's</span>';
+        btn.onclick = (function(cityObj) {
+          return function() {
+            applyCity(cityObj);
+            closeCityModal();
+          };
+        })(c);
+        container.appendChild(btn);
+      }
+    }
+
+    var SAVED_JATAKS = [
+      { name: "Aarav Sharma", date: "1991-05-15", time: "10:30", city: "Ujjain" },
+      { name: "Meera Verma", date: "1994-11-08", time: "18:45", city: "Varanasi" }
+    ];
+    var activeJatakIdx = 0;
+
+    try {
+      var stored = localStorage.getItem("grahasthiti_saved_jataks");
+      if (stored) {
+        var parsed = JSON.parse(stored);
+        if (Array.isArray(parsed) && parsed.length > 0) SAVED_JATAKS = parsed;
+      }
+    } catch (e) {}
+
+    function persistJataks() {
+      try {
+        localStorage.setItem("grahasthiti_saved_jataks", JSON.stringify(SAVED_JATAKS));
+      } catch (e) {}
+    }
+
+    function renderSavedJataks() {
+      document.getElementById("saved-count-label").textContent = "Saved Jataks (" + SAVED_JATAKS.length + ")";
+      var list = document.getElementById("saved-modal-list");
+      if (!list) return;
+      list.innerHTML = "";
+      if (SAVED_JATAKS.length === 0) {
+        list.innerHTML = '<p class="font-body text-body-sm text-dark-on-surface-variant py-4 text-center">No saved Jataks yet. Tap + New User to add one.</p>';
+        return;
+      }
+      for (var i = 0; i < SAVED_JATAKS.length; i++) {
+        var j = SAVED_JATAKS[i];
+        var row = document.createElement("div");
+        row.className = "bg-dark-surface-container-low border border-dark-outline-variant rounded p-3 flex items-center justify-between gap-2";
+        row.innerHTML =
+          '<button type="button" class="flex-1 text-left" onclick="loadJatak(' + i + ');closeSavedModal();">' +
+            '<div class="font-title text-title-md text-dark-on-surface">' + j.name + '</div>' +
+            '<div class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">' + j.date + ' • ' + j.time + ' • ' + j.city + '</div>' +
+          '</button>' +
+          '<div class="flex items-center gap-1.5 shrink-0">' +
+            '<button type="button" aria-label="Edit Jatak" onclick="editJatak(' + i + ')" class="w-8 h-8 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-primary inline-flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span></button>' +
+            '<button type="button" aria-label="Delete Jatak" onclick="deleteJatak(' + i + ')" class="w-8 h-8 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-error inline-flex items-center justify-center"><span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span></button>' +
+          '</div>';
+        list.appendChild(row);
+      }
+    }
+
+    function openSavedModal() {
+      renderSavedJataks();
+      document.getElementById("saved-modal").classList.remove("hidden");
+    }
+
+    function closeSavedModal() {
+      document.getElementById("saved-modal").classList.add("hidden");
+    }
+
+    function loadJatak(idx) {
+      var j = SAVED_JATAKS[idx];
+      if (!j) return;
+      activeJatakIdx = idx;
+      document.getElementById("input-name").value = j.name;
+      document.getElementById("input-date").value = j.date;
+      document.getElementById("input-time").value = j.time;
+      selectPresetCity(j.city);
+      renderSavedJataks();
+    }
+
+    function editJatak(idx) {
+      loadJatak(idx);
+      closeSavedModal();
+      document.getElementById("input-name").focus();
+    }
+
+    function deleteJatak(idx) {
+      SAVED_JATAKS.splice(idx, 1);
+      if (activeJatakIdx === idx) activeJatakIdx = -1;
+      else if (activeJatakIdx > idx) activeJatakIdx -= 1;
+      persistJataks();
+      renderSavedJataks();
+    }
+
+    function startNewUser() {
+      activeJatakIdx = -1;
+      document.getElementById("input-name").value = "";
+      document.getElementById("input-name").placeholder = "Enter new Jatak name...";
+      document.getElementById("input-date").value = "2000-01-01";
+      document.getElementById("input-time").value = "08:00";
+      document.getElementById("input-name").focus();
+      renderSavedJataks();
+    }
+
+    function computePreview() {
+      var name = document.getElementById("input-name").value.trim() || "New Jatak";
+      var dateVal = document.getElementById("input-date").value || "1991-05-15";
+      var timeVal = document.getElementById("input-time").value || "10:30";
+      var entry = { name: name, date: dateVal, time: timeVal, city: selectedCity.city };
+
+      if (activeJatakIdx >= 0 && SAVED_JATAKS[activeJatakIdx]) {
+        SAVED_JATAKS[activeJatakIdx] = entry;
+      } else {
+        SAVED_JATAKS.unshift(entry);
+        activeJatakIdx = 0;
+      }
+      persistJataks();
+      try {
+        localStorage.setItem("grahasthiti_active_jatak", JSON.stringify({
+          name: entry.name,
+          date: entry.date,
+          time: entry.time,
+          city: entry.city,
+          lat: selectedCity.lat,
+          lon: selectedCity.lon
+        }));
+      } catch (e) {}
+      renderSavedJataks();
+
+      var parts = dateVal.split("-");
+      var y = parseInt(parts[0], 10);
+      var m = parseInt(parts[1], 10);
+      var d = parseInt(parts[2], 10);
+      var tParts = timeVal.split(":");
+      var hrUtc = parseInt(tParts[0], 10) + parseInt(tParts[1], 10) / 60 - 5.5;
+      if (m <= 2) { y -= 1; m += 12; }
+      var B = 2 - Math.floor(y / 100) + Math.floor(Math.floor(y / 100) / 4);
+      var jd = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + (hrUtc / 24.0) - 1524.5 + B;
+      var T = (jd - 2451545.0) / 36525.0;
+      var ayanamsha = 23.926111 + 1.396971 * T;
+
+      document.getElementById("calc-summary-text").textContent =
+        "Saved: " + name + " • " + selectedCity.city + " (" + dateVal + " " + timeVal + " IST)";
+      document.getElementById("calc-mono-box").innerHTML =
+        "JD (UT): " + jd.toFixed(5) + "<br>" +
+        "Lahiri Ayanamsha: " + ayanamsha.toFixed(6) + "°<br>" +
+        "Coords: " + selectedCity.lat.toFixed(4) + "°N, " + selectedCity.lon.toFixed(4) + "°E";
+      document.getElementById("calc-toast").classList.remove("hidden");
+    }
+
+    function closeCalcToast() {
+      document.getElementById("calc-toast").classList.add("hidden");
+    }
+    var appLang = localStorage.getItem("grahasthiti_lang") || "en";
+    function applyBirthLang() {
+      var btn = document.getElementById("lang-toggle-btn");
+      var sub = document.getElementById("birth-subtitle");
+      if (btn) btn.textContent = appLang === "hi" ? "EN" : "हिन्दी";
+      if (sub) {
+        sub.textContent = appLang === "hi"
+          ? "ऑफलाइन उत्तर भारतीय डायमंड कुंडली और ग्रह स्थिति देखने के लिए जन्म विवरण दर्ज करें।"
+          : "Enter native birth details for offline North Indian Kundli & planetary positions.";
+      }
+    }
+    function toggleAppLang() {
+      appLang = appLang === "hi" ? "en" : "hi";
+      try { localStorage.setItem("grahasthiti_lang", appLang); } catch (e) {}
+      applyBirthLang();
+    }
+    applyBirthLang();
+    renderSavedJataks();
+  </script>
+
+
+</body></html>
